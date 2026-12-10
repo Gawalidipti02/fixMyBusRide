@@ -1,4 +1,4 @@
- app/config/database.php
+app/config/database.php
 ai/debug.txt
 ai/final_check.txt
 ai/step1.txt
@@ -24,3 +24,8 @@ public/test_exec.php
 
 # Local environment
 .env
+
+# Python virtual environment and cache
+ai/venv/
+__pycache__/
+*.py[cod]

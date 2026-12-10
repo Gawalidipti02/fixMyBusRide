@@ -1,21 +1,21 @@
+
 <?php
 
 class ComplaintController
 {
     public function submit()
     {
-
-    file_put_contents(
-    __DIR__ . "/../../ai/step1.txt",
-    print_r($_FILES, true)
-    );
+        file_put_contents(
+            __DIR__ . "/../../ai/step1.txt",
+            print_r($_FILES, true)
+        );
 
         require_once "./app/models/Complaint.php";
 
-        // 1️⃣ Complaint type
+        // 1. Complaint type
         $complaint_type = (!empty($_POST['pnr'])) ? 'bus' : 'stop';
 
-        // 2️⃣ Handle file upload
+        // 2. Handle file upload
         $mediaName = null;
 
         if (isset($_FILES['media']) && $_FILES['media']['error'] === 0) {
@@ -28,16 +28,16 @@ class ComplaintController
             );
         }
 
-        // 3️⃣ Default AI values
+        // 3. Default AI values
         $aiTags = null;
         $priority = "Low";
 
-        // 4️⃣ AI processing
+        // 4. AI Processing
         if ($mediaName) {
 
             $uploadsPath = __DIR__ . "/../../uploads/" . $mediaName;
-            $tempDir     = __DIR__ . "/../../ai/temp";
-            $tempPath    = $tempDir . "/ai_" . $mediaName;
+            $tempDir = __DIR__ . "/../../ai/temp";
+            $tempPath = $tempDir . "/ai_" . $mediaName;
 
             if (!is_dir($tempDir)) {
                 mkdir($tempDir, 0777, true);
@@ -45,82 +45,96 @@ class ComplaintController
 
             if (file_exists($uploadsPath) && copy($uploadsPath, $tempPath)) {
 
-                // 🔥 FULL python.exe path (Windows safe)
-                $python = __DIR__ . "/../../ai/venv/Scripts/python.exe";
-                $python = $python = __DIR__ . "/../../ai/venv/Scripts/python.exe";
+                $aiDir = realpath(__DIR__ . "/../../ai");
+                $python = realpath(__DIR__ . "/../../ai/venv/Scripts/python.exe");
+                $script = realpath(__DIR__ . "/../../ai/analyze_image.py");
+                $image = realpath($tempPath);
 
-                $script = __DIR__ . "/../../ai/analyze_image.py";
+                $output = "";
 
-                $cmd = escapeshellarg($python) . " " .
-       escapeshellarg($script) . " " .
-       escapeshellarg($tempPath) . " 2>&1";
+                if ($aiDir && $python && $script && $image) {
 
-                // ✅ EXECUTE PYTHON
-                $output = shell_exec(
-                    escapeshellarg(__DIR__ . "/../../ai/venv/Scripts/python.exe") . " -c \"print('PYTHON_OK')\" 2>&1"
-                );
+                    // Change working directory to AI folder
+                    $oldDir = getcwd();
+                    chdir($aiDir);
 
-                file_put_contents(
-                    __DIR__ . "/../../ai/debug.txt",
-                    "TEST OUTPUT:\n" . var_export($output, true)
-                );
+                    // Execute actual Python AI script
+                    $cmd = escapeshellarg($python) . " " .
+                           escapeshellarg($script) . " " .
+                           escapeshellarg($image) . " 2>&1";
 
+                    $output = shell_exec($cmd);
 
-                // 🐞 DEBUG FILE (VERY IMPORTANT)
-                file_put_contents(
-                    __DIR__ . "/../../ai/debug.txt",
-                    "CMD:\n$cmd\n\nOUTPUT:\n" . var_export($output, true)
-                );
+                    // Restore previous directory
+                    chdir($oldDir);
 
-                // Remove temp file
-                unlink($tempPath);
+                    // Save debug output
+                    file_put_contents(
+                        __DIR__ . "/../../ai/debug.txt",
+                        "CMD:\n" . $cmd .
+                        "\n\nOUTPUT:\n" . var_export($output, true)
+                    );
 
-                // Decode AI JSON
-                  $ai = null;
+                    // Extract JSON from Python output
+                    if (
+                        is_string($output) &&
+                        preg_match('/###JSON_START###(.*?)###JSON_END###/s', $output, $m)
+                    ) {
+                        $ai = json_decode(trim($m[1]), true);
 
-                  if ($output) {
-                      if (preg_match('/###JSON_START###(.*?)###JSON_END###/s', $output, $m)) {
-                          $ai = json_decode(trim($m[1]), true);
-                      }
-                  }
+                        if (is_array($ai) && array_key_exists('objects', $ai)) {
 
-                  if (is_array($ai)) {
-                      $aiTags = !empty($ai['objects']) ? implode(",", $ai['objects']) : null;
-                      $priority = $ai['priority'] ?? "Low";
-                  }
+                            $aiTags = !empty($ai['objects'])
+                                ? implode(",", $ai['objects'])
+                                : "no_object_detected";
 
+                            $priority = $ai['priority'] ?? "Low";
+                        }
+                    }
+
+                } else {
+
+                    file_put_contents(
+                        __DIR__ . "/../../ai/debug.txt",
+                        "ERROR: Python, script, AI folder or image path not found."
+                    );
+                }
+
+                // Remove temporary image
+                if (file_exists($tempPath)) {
+                    unlink($tempPath);
+                }
             }
         }
 
-         // 5️⃣ Save complaint
-    $data = [
-        'complaint_type' => $complaint_type,
-        'name'           => $_POST['name'] ?? '',
-        'email'          => $_POST['email'] ?? '',
-        'mobile'         => $_POST['mobile'] ?? '',
-        'pnr'            => $_POST['pnr'] ?? '',
-        'bus_no'         => $_POST['bus_no'] ?? '',
-        'stop_name'      => $_POST['stop_name'] ?? '',
-        'description'    => $_POST['description'] ?? '',
-        'media'          => $mediaName,
-        'ai_tags'        => $aiTags,
-        'priority'       => $priority
-    ];
+        // 5. Save complaint
+        $data = [
+            'complaint_type' => $complaint_type,
+            'name'           => $_POST['name'] ?? '',
+            'email'          => $_POST['email'] ?? '',
+            'mobile'         => $_POST['mobile'] ?? '',
+            'pnr'            => $_POST['pnr'] ?? '',
+            'bus_no'         => $_POST['bus_no'] ?? '',
+            'stop_name'      => $_POST['stop_name'] ?? '',
+            'description'    => $_POST['description'] ?? '',
+            'media'          => $mediaName,
+            'ai_tags'        => $aiTags,
+            'priority'       => $priority
+        ];
 
         file_put_contents(
             __DIR__ . "/../../ai/final_check.txt",
             print_r($data, true)
         );
 
-header('Content-Type: application/json');
+        header('Content-Type: application/json');
 
-Complaint::save($data);
+        Complaint::save($data);
 
-echo json_encode([
-    "success" => true,
-    "message" => "Complaint Registered Successfully"
-]);
-
+        echo json_encode([
+            "success" => true,
+            "message" => "Complaint Registered Successfully"
+        ]);
     }
 
     public function status()
@@ -130,7 +144,7 @@ echo json_encode([
         $result = null;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $id     = $_POST['complaint_id'] ?? '';
+            $id = $_POST['complaint_id'] ?? '';
             $mobile = $_POST['mobile'] ?? '';
 
             $result = Complaint::getStatus($id, $mobile);
@@ -148,7 +162,10 @@ echo json_encode([
     {
         try {
             if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                echo json_encode(['status' => false, 'message' => 'Invalid Request Method']);
+                echo json_encode([
+                    'status' => false,
+                    'message' => 'Invalid Request Method'
+                ]);
                 exit();
             }
 
@@ -156,7 +173,10 @@ echo json_encode([
             $data = json_decode($json, true);
 
             if (empty($data['email'])) {
-                echo json_encode(['status' => false, 'message' => 'Email is required']);
+                echo json_encode([
+                    'status' => false,
+                    'message' => 'Email is required'
+                ]);
                 exit();
             }
 
@@ -165,52 +185,63 @@ echo json_encode([
             $status = Complaint::getComplaintStatusByEmail($data['email']);
 
             if ($status) {
-                echo json_encode(['status' => true, 'complaint_status' => $status]);
+                echo json_encode([
+                    'status' => true,
+                    'complaint_status' => $status
+                ]);
             } else {
-                echo json_encode(['status' => false, 'message' => 'No complaint found for this email']);
+                echo json_encode([
+                    'status' => false,
+                    'message' => 'No complaint found for this email'
+                ]);
             }
 
             exit();
         } catch (Exception $e) {
-            echo json_encode(['status' => false, 'message' => $e->getMessage()]);
+            echo json_encode([
+                'status' => false,
+                'message' => $e->getMessage()
+            ]);
             exit();
         }
     }
-    
+
     public function suggestionForm()
     {
         require_once __DIR__ . '/../views/customer/suggestionForm.php';
     }
 
-    
- public function suggestion()
-{
-    require_once __DIR__ . "/../views/customer/suggestionForm.php";
-}
-
-public function saveSuggestion()
-{
-    header("Content-Type: application/json");
-
-    $input = json_decode(file_get_contents("php://input"), true) ?? [];
-    $suggestion = trim($input['suggestion'] ?? '');
-
-    if ($suggestion === "") {
-        echo json_encode([
-            "status" => false,
-            "message" => "Suggestion is required"
-        ]);
-        return;
+    public function suggestion()
+    {
+        require_once __DIR__ . "/../views/customer/suggestionForm.php";
     }
 
-    require_once __DIR__ . "/../models/Complaint.php";
-    $result = Complaint::saveSuggestion($suggestion);
+    public function saveSuggestion()
+    {
+        header("Content-Type: application/json");
 
-    echo json_encode([
-        "status" => $result,
-        "message" => $result ? "Suggestion saved successfully" : "Database insert failed"
-    ]);
-}
+        $input = json_decode(file_get_contents("php://input"), true) ?? [];
+        $suggestion = trim($input['suggestion'] ?? '');
+
+        if ($suggestion === "") {
+            echo json_encode([
+                "status" => false,
+                "message" => "Suggestion is required"
+            ]);
+            return;
+        }
+
+        require_once __DIR__ . "/../models/Complaint.php";
+
+        $result = Complaint::saveSuggestion($suggestion);
+
+        echo json_encode([
+            "status" => $result,
+            "message" => $result
+                ? "Suggestion saved successfully"
+                : "Database insert failed"
+        ]);
+    }
 
     public function getAllComplaints()
     {
@@ -228,7 +259,6 @@ public function saveSuggestion()
 
             $type = isset($_GET['type']) ? $_GET['type'] : 'bus';
 
-            // Fetch complaints from model
             $complaints = Complaint::getAllComplaints($type);
 
             if (!empty($complaints)) {
@@ -257,7 +287,6 @@ public function saveSuggestion()
     {
         header("Content-Type: application/json");
 
-        // Allow only POST
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             echo json_encode([
                 "success" => false,
@@ -266,7 +295,6 @@ public function saveSuggestion()
             exit;
         }
 
-        // Read JSON input
         $input = json_decode(file_get_contents("php://input"), true);
 
         $id = isset($input['id']) ? (int)$input['id'] : null;
@@ -280,7 +308,6 @@ public function saveSuggestion()
             exit;
         }
 
-        // Call MODEL
         $updated = Complaint::updateComplaintStatus($id, $status);
 
         if ($updated) {
