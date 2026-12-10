@@ -1,0 +1,71 @@
+.suggestion-container {
+    width: 90%;
+    margin: 0;
+    padding: 25px;
+}
+
+.suggestion-container h2 {
+    font-weight: 600;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 40px;
+}
+
+.suggestion-container label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.suggestion-container .required {
+    color: red;
+}
+
+.suggestion-container textarea {
+    width: 100%;
+    min-height: 125px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    resize: vertical;
+    margin-bottom: 40px;
+}
+
+.suggestion-container button {
+    display: block;
+    width: 150px;
+    margin-left: auto;
+    padding: 12px;
+    background-color:#a21e1e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* SUCCESS */
+.result-box.success {
+    color: #d68a3c;
+}
+
+/* ERROR  */
+.result-box.error {
+    color: #a71d2a;
+}
+
+.suggestion-container button:hover {
+    background-color: #8c1818;
+}
+
+/* mobile safe */
+@media (max-width:600px){
+    .suggestion-container{
+        padding:18px;
+    }
+
+    .suggestion-container button{
+        width:100%;
+    }
+}

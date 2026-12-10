@@ -1,0 +1,150 @@
+#proceed{
+    background-color: #a21e1e;
+    font-size: 14px;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 1%;
+    margin-left: 10%;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#emailContent{
+    margin-bottom: 7%;
+}
+
+#statusContainer {
+    width: 700px;
+    padding: 5% 0% 5% 15%;
+    margin: 40px auto;
+    font-size: 20px;
+}
+
+#forEmail{
+    margin: 0 8% 0 3%;
+    padding: 1%;
+    width: 40%;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 7px;
+    margin-top: 5%;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: #e0e0e0;
+}
+
+.status{
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #bdbdbd;
+}
+
+.step {
+    position: relative;
+    margin-bottom: 100px;
+    padding-left: 30px;
+    margin-top: 50px;
+}
+
+.step p {
+    font-size: 19px;
+    color: #777;
+    margin-left: 5%;
+}
+
+.step.active .status {
+    background-color: green;
+}
+
+.step.active p{
+    color: black;
+    font-weight: bold;
+}
+
+#result {
+    color: red;
+    font-weight: bold;
+    margin-top: 5px;
+    font-size: 16px;
+}
+.step::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 24px;
+    width: 2px;
+    height: 100px;
+    background: none;
+    z-index: 0;
+}
+
+.step:last-child::after {
+    display: none;
+}
+
+.step.active::after {
+    background: green;
+}
+
+#forEmail.input-error::placeholder {
+    color: red;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+
+    #statusContainer {
+        width: 100%;
+        padding: 15px;
+        margin: 20px auto;
+        font-size: 16px;
+    }
+
+    #emailContent {
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    #forEmail {
+        width: 100%;
+        margin: 20px 0 10px 0;
+        padding: 8px;
+    }
+
+    #proceed {
+        width: 100%;
+        margin-left: 0;
+        padding: 10px;
+        font-size: 16px;
+        margin-top: 5%;
+    }
+
+    .step {
+        margin-top: 30px;
+        margin-bottom: 60px;
+    }
+
+    .step p {
+        font-size: 15px;
+        margin-left: 0;
+    }
+
+    .step::after {
+        height: 60px;  
+    }
+
+}

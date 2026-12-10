@@ -1,0 +1,60 @@
+.trainComplaintWrapper{
+    max-width:2000px;
+    margin:30px auto;
+    background:#fafafa;
+    padding:30px;
+    border-radius:10px;
+    /* box-shadow:0 0 15px rgba(0,0,0,0.1); */
+}
+
+.formTitle{
+    text-align:center;
+    margin-bottom:20px;
+    color:#8f1818;
+}
+
+.complaintForm label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.formInput,
+.formTextarea{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+.formTextarea{
+    height:120px;
+    resize:none;
+}
+
+.submitBtn{
+    margin-top:25px;
+    width:100%;
+    padding:12px;
+    background:#8f1818;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submitBtn:hover{
+    background:#a52323;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .trainComplaintWrapper{
+        margin:15px;
+        padding:20px;
+    }
+}

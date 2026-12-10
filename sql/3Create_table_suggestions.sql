@@ -1,0 +1,4 @@
+CREATE TABLE suggestions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    suggestion VARCHAR(1000) NOT NULL
+);

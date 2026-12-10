@@ -1,0 +1,26 @@
+ app/config/database.php
+ai/debug.txt
+ai/final_check.txt
+ai/step1.txt
+# AI test images and temporary files
+ai/*.jpg
+ai/*.jpeg
+ai/*.jfif
+ai/*.png
+ai/temp/
+ai/submit_trace.txt
+
+# Uploaded complaint images
+uploads/*
+
+# AI model files
+yolov8n.pt
+ai/yolov8n.pt
+public/yolov8n.pt
+
+# Testing files
+public/test_db.php
+public/test_exec.php
+
+# Local environment
+.env

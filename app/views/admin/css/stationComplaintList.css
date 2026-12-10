@@ -1,0 +1,36 @@
+.complaintContainer {
+  width: 100%;
+}
+
+.complaintCard {
+  border: 1px solid #a21e1e;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.complaintHeader {
+  background: #a21e1e;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.complaintBody {
+  padding: 15px;
+  display: none;
+  background: #fff;
+}
+
+.complaintBody.show {
+  display: block;
+}
+.complaintBody{
+  display: none;
+}
+
+.complaintBody.show{
+  display: block;
+}

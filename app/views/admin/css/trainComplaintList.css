@@ -1,0 +1,305 @@
+.trainListContainer {
+  width: 100%; /* full width of parent */
+  height: 100%; /* optional, if you want it full height */
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  box-sizing: border-box; /* ensures padding doesn't break 100% width */
+}
+
+.trainListTitle {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #5b1f1f;
+  font-size: 22px;
+}
+
+.complaintAccordion {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%; /* stretch accordion to parent */
+}
+
+.complaintBox {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5bcbc;
+  width: 100%; /* stretch each box */
+  box-sizing: border-box; /* include padding/border in width */
+}
+
+
+.complaintHeader {
+  padding: 14px 16px;
+  background: #a21e1e;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.complaintHeader:hover {
+  background: #7a2d2d;
+}
+
+.complaintBody {
+  display: none;
+  padding: 16px;
+  color: #5b1f1f;
+  animation: fadeEffect 0.3s ease-in-out;
+}
+
+.revertEmail{
+background:#a21e1e;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+transition:0.25s ease;
+}
+
+.revertEmail:hover{
+background:#7a1212;
+transform:translateY(-1px);
+box-shadow:0 3px 6px rgba(0,0,0,0.2);
+}
+
+.complaintSolve{
+background:#a21e1e;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+transition:0.25s ease;
+}
+
+.complaintSolve:hover{
+background:#7a1212;
+transform:translateY(-1px);
+box-shadow:0 3px 6px rgba(0,0,0,0.2);
+}
+
+
+.completedMessage {
+    padding: 12px;
+    /* background: #d4edda; */
+    color: #155724;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+
+/* ============ Mobile Responsive ============ */
+@media (max-width: 768px) {
+
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar-container {
+    width: 100%;
+  }
+
+  .main {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .trainListContainer {
+    padding: 10px;
+  }
+
+  .trainListTitle {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .complaintHeader {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .complaintBody {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .complaintBody p {
+    margin: 6px 0;
+  }
+
+  .revertEmail {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .complaintSolve {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+
+  .sidebar-container {
+    width: 200px;
+  }
+
+  .main {
+    padding: 15px;
+  }
+}
+
+.complaintHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.complaintHeader::after {
+  content: "▼";
+  font-size: 12px;
+}
+
+.complaintBody {
+  transition: all 0.3s ease;
+}
+.complaintBody {
+ display: none;
+}
+
+.complaintBody.show {
+  display: block;
+}
+/* ===== Modal Overlay ===== */
+.mailModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+
+    z-index: 9999;
+}
+
+.mailModal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== Mail Box ===== */
+.mailBox {
+    background: #ffffff;
+    width: 450px;
+    max-width: 95%;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    animation: fadeScale 0.3s ease;
+}
+
+/* Animation */
+@keyframes fadeScale {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Header (Same Theme Color) ===== */
+.mailHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #5b1f1f;
+}
+
+.mailHeader h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+#closeMailModal {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #a21e1e;
+}
+
+/* ===== Inputs ===== */
+.mailBox input,
+.mailBox textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #e5bcbc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #5b1f1f;
+    outline: none;
+}
+
+.mailBox input:focus,
+.mailBox textarea:focus {
+    border-color: #a21e1e;
+    box-shadow: 0 0 4px rgba(162,30,30,0.3);
+}
+
+.mailBox textarea {
+    resize: none;
+}
+
+/* ===== Send Button (Match Theme) ===== */
+#sendMailBtn {
+    background: #a21e1e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-weight: 500;
+}
+
+#sendMailBtn:hover {
+    background: #7a1212;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+@media (max-width: 768px) {
+
+    .mailBox {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .mailBox textarea {
+        min-height: 120px;
+    }
+
+    #sendMailBtn {
+        width: 100%;
+    }
+}

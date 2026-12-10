@@ -1,0 +1,114 @@
+/* FORM AREA CENTER FIX */
+.form-area{
+    flex:1;
+    padding:30px;
+    background:#fafafa;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+/* Main Form Wrapper */
+.stationComplaintWrapper{
+    width:100%;
+    max-width:700px;
+    background:#fafafa;
+    padding:25px;
+    border-radius:12px;
+    /* box-shadow:0 4px 12px rgba(0,0,0,0.1); */
+}
+
+/* Heading */
+.formTitle{
+    text-align:center;
+    margin-bottom:20px;
+    color:#5b1f1f;
+}
+
+/* Labels */
+.complaintForm label{
+    display:block;
+    margin-top:14px;
+    font-weight:600;
+    font-size:14px;
+}
+
+/* Inputs */
+.formInput,
+.formTextarea{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+/* Textarea */
+.formTextarea{
+    min-height:120px;
+    resize:none;
+}
+
+/* Submit Button */
+.submitBtn{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#a21e1e;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submitBtn:hover{
+    background:#7a2d2d;
+}
+
+/* ---------------- MOBILE RESPONSIVE ---------------- */
+
+@media(max-width:768px){
+
+    .form-area{
+        padding:15px;
+    }
+
+    .stationComplaintWrapper{
+        padding:18px;
+        border-radius:10px;
+    }
+
+    .formTitle{
+        font-size:18px;
+    }
+
+    .complaintForm label{
+        font-size:13px;
+    }
+
+    .formInput,
+    .formTextarea{
+        font-size:13px;
+        padding:10px;
+    }
+
+    .submitBtn{
+        font-size:15px;
+        padding:12px;
+    }
+}
+
+/* Extra small devices */
+@media(max-width:480px){
+
+    .stationComplaintWrapper{
+        padding:15px;
+    }
+
+    .formTitle{
+        font-size:17px;
+    }
+}
